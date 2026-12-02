@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarapirohe Showcase | Guardian of the Braided Waters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fcfaf5;
+      --river-deep: #133c46;
+      --river-mid: #1f5c6b;
+      --river-light: #e3f2f4;
+      --gold-rich: #d4a347;
+      --gold-soft: #f7ecd2;
+      --coral-cute: #f07b67;
+      --text-dark: #1d2d35;
+      --text-muted: #556b75;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(212, 163, 71, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 90% 80%, rgba(31, 92, 107, 0.11) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, .nav-btn, .cta-btn {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Top Presentation Navigation Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(19, 60, 70, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--gold-rich);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #ffe8b8;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4f1f5;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--gold-rich);
+      color: #ffffff;
+      border-color: #ffe8b8;
+      box-shadow: 0 4px 14px rgba(212, 163, 71, 0.4);
+    }
+
+    /* Page Sections */
+    .page-view {
+      display: none;
+      flex: 1;
+      animation: fadeSlide 0.35s ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Opulent Hero Header (Page 1) */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--river-deep) 0%, var(--river-mid) 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 5.2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid var(--gold-rich);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 163, 71, 0.65);
+      color: #ffe8b8;
+      padding: 0.45rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .mascot-wrapper {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 1.1rem;
+      background: var(--gold-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid var(--gold-rich);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-banner p {
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: 1.14rem;
+      color: #e4f1f5;
+    }
+
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 38px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4.5rem;
+    }
+
+    /* Cards & Panels */
+    .opulent-panel {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: 0 15px 40px rgba(19, 60, 70, 0.08);
+      border: 2px solid rgba(212, 163, 71, 0.45);
+    }
+
+    .page-1-overlap {
+      margin-top: -2.4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+      color: var(--river-deep);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Intro Bird Profile Grid (Page 1) */
+    .intro-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.2rem;
+      align-items: stretch;
+      margin-bottom: 2.2rem;
+    }
+
+    .real-bird-showcase {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid var(--gold-rich);
+      box-shadow: 0 16px 36px rgba(19, 60, 70, 0.16);
+      min-height: 360px;
+      background: var(--river-deep);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .real-bird-showcase img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .real-bird-showcase:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(19, 60, 70, 0.92) 0%, rgba(19, 60, 70, 0.55) 70%, transparent 100%);
+      color: #ffffff;
+      padding: 2rem 1.4rem 1.1rem;
+    }
+
+    .photo-caption-overlay strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #ffe8b8;
+    }
+
+    .photo-caption-overlay span {
+      font-size: 0.85rem;
+      color: #e4f1f5;
+    }
+
+    .future-selves-banner {
+      background: linear-gradient(135deg, var(--river-deep) 0%, var(--river-mid) 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      border: 2.5px solid var(--gold-rich);
+      box-shadow: 0 12px 30px rgba(19, 60, 70, 0.14);
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .future-selves-banner h3 {
+      font-size: 1.5rem;
+      color: #ffe8b8;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .future-selves-banner p {
+      color: #eaf5f8;
+      font-size: 1.02rem;
+      line-height: 1.68;
+    }
+
+    .bird-fact-box {
+      background: linear-gradient(145deg, #f7ecd2 0%, #e3f2f4 100%);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 2px solid var(--gold-rich);
+      position: relative;
+    }
+
+    .bird-fact-box h3 {
+      font-size: 1.4rem;
+      color: var(--river-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .fact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.7rem 1rem;
+      border-radius: 14px;
+    }
+
+    /* Call to Action / Next Page Navigation Buttons */
+    .page-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--gold-rich) 0%, #c48f31 100%);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 163, 71, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(212, 163, 71, 0.5);
+    }
+
+    .cta-btn.secondary {
+      background: var(--river-light);
+      color: var(--river-deep);
+      border: 2px solid var(--river-mid);
+      box-shadow: none;
+    }
+
+    .cta-btn.secondary:hover {
+      background: #d2eaee;
+    }
+
+    /* Page 2: Video Theater Styling */
+    .video-theater {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b2228;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid var(--gold-rich);
+      box-shadow: 0 20px 50px rgba(19, 60, 70, 0.22);
+    }
+
+    .video-frame-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-fallback-banner {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--river-deep) 0%, var(--river-mid) 100%);
+      color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .video-fallback-banner h3 {
+      font-size: 1.5rem;
+      color: #ffe8b8;
+      margin-bottom: 0.6rem;
+    }
+
+    .video-fallback-banner p {
+      max-width: 520px;
+      color: #e4f1f5;
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+    }
+
+    .upload-label {
+      background: var(--gold-rich);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .upload-label:hover {
+      transform: scale(1.04);
+    }
+
+    .story-caption-bar {
+      margin-top: 1.5rem;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-rich);
+      border-radius: 20px;
+      padding: 1.25rem 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Page 3: Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 1.85rem;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid #ebe4d5;
+      box-shadow: 0 10px 25px rgba(19, 60, 70, 0.06);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-rich);
+      box-shadow: 0 20px 38px rgba(19, 60, 70, 0.14);
+    }
+
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--river-light);
+      overflow: hidden;
+      border-bottom: 2px solid #f0eadc;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .game-card:hover .thumb-box img {
+      transform: scale(1.05);
+    }
+
+    .scratch-banner-thumb {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffab19 0%, #ff8c1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .scratch-banner-thumb span {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(19, 60, 70, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .game-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-pill {
+      background: var(--gold-rich);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 0.6rem 1.45rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .creators-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--river-mid);
+      background: var(--river-light);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.3rem;
+      color: var(--river-deep);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px dashed #e5dec9;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--river-deep);
+    }
+
+    .card-footer span.action-text {
+      color: var(--coral-cute);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Presentation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 36, 43, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-window {
+      background: #ffffff;
+      width: 100%;
+      max-width: 1180px;
+      height: 88vh;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid var(--gold-rich);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-bar {
+      background: var(--river-deep);
+      color: #ffffff;
+      padding: 0.85rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title-group h3 {
+      font-size: 1.2rem;
+      color: #ffe8b8;
+    }
+
+    .modal-title-group span {
+      font-size: 0.85rem;
+      color: #cfe5eb;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-external {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.2s;
+    }
+
+    .btn-external:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-close {
+      background: var(--coral-cute);
+      color: #ffffff;
+      border: none;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .btn-close:hover {
+      transform: scale(1.05);
+    }
+
+    .modal-iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #f4f7f8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e6dec8;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY PRESENTATION NAVIGATION -->
+  <nav class="top-nav">
+    <div class="brand-pill" onclick="switchPage(1)">
+      <span>🪶</span>
+      <span>Tarapirohe Showcase</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" id="tab-1" onclick="switchPage(1)">1. Meet the Tarapirohe</button>
+      <button class="nav-btn" id="tab-2" onclick="switchPage(2)">2. Te Pūrākau Video</button>
+      <button class="nav-btn" id="tab-3" onclick="switchPage(3)">3. Student Games</button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       PAGE 1: INTRODUCTION TO TARAPIROHE & HOW TO SUPPORT
+       ========================================================= -->
+  <div id="page-1" class="page-view active">
+    <header class="hero-banner">
+      <div class="mascot-wrapper" title="Tarapirohe - Black-fronted Tern">
+        <!-- Cute Custom Tarapirohe SVG Mascot -->
+        <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="33" cy="36" rx="18" ry="13" fill="#90A4AE"/>
+          <path d="M23 34C28 29 41 31 47 38C39 41 28 40 23 34Z" fill="#607D8B"/>
+          <path d="M48 34L60 28L55 37L61 42L47 39Z" fill="#78909C"/>
+          <circle cx="22" cy="24" r="10" fill="#CFD8DC"/>
+          <path d="M12 23C12 17 17 13 23 13C28 13 31 16 32 21C26 21 18 22 12 23Z" fill="#1D2D35"/>
+          <path d="M13 24C17 24 23 24 28 22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="19" cy="21" r="2" fill="#FFFFFF"/>
+          <circle cx="18.6" cy="21" r="1" fill="#111111"/>
+          <path d="M12 22L3 24.5L12 26.5Z" fill="#FF7043"/>
+          <path d="M30 48V55M27 55H32M36 48V55M33 55H38" stroke="#FF7043" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-badge">✨ Guardian of the Braided Waters • Aotearoa New Zealand</div>
+      <h1>Meet the Tarapirohe</h1>
+      <p>
+        Welcome to our class showcase! Explore the story, ecology, and interactive games we created to help everyone learn about—and protect—New Zealand’s endangered black-fronted tern.
+      </p>
+
+      <div class="wave-divider">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#fcfaf5"></path>
+        </svg>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="opulent-panel page-1-overlap">
+        <div class="section-header">
+          <h2>Why the Tarapirohe Needs Our Voice</h2>
+          <p>
+            Fewer than 10,000 Tarapirohe remain in the wild. The following pages in this presentation will guide you through their pūrākau (origin story) and let you play our student-coded games to learn how we can support their survival!
+          </p>
+        </div>
+
+        <div class="intro-split">
+          <div class="real-bird-showcase">
+            <!-- Real photograph of the Tarapirohe (Black-fronted tern) -->
+            <img
+              src="black-fronted-tern-hero.webp"
+              alt="Tarapirohe - Black-fronted tern in flight"
+              onerror="this.style.display='none'; document.getElementById('tarapiroheSvgFallback').style.display='block';"
+            />
+            <!-- Fallback bespoke illustration if black-fronted-tern-hero.webp is not in the folder yet -->
+            <svg id="tarapiroheSvgFallback" viewBox="0 0 800 540" width="100%" height="100%" style="min-height: 360px; display: none;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tarapirohe - Black-fronted tern standing on braided river shingle">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#133c46"/>
+                  <stop offset="48%" stop-color="#2a6f7f"/>
+                  <stop offset="85%" stop-color="#f7ecd2"/>
+                  <stop offset="100%" stop-color="#ffd89b"/>
+                </linearGradient>
+                <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="45%" stop-color="#9cb8c4"/>
+                  <stop offset="100%" stop-color="#355866"/>
+                </linearGradient>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#4fb3bf"/>
+                  <stop offset="50%" stop-color="#80deea"/>
+                  <stop offset="100%" stop-color="#268091"/>
+                </linearGradient>
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#cfd8dc"/>
+                  <stop offset="65%" stop-color="#90a4ae"/>
+                  <stop offset="100%" stop-color="#607d8b"/>
+                </linearGradient>
+                <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#78909c"/>
+                  <stop offset="100%" stop-color="#455a64"/>
+                </linearGradient>
+                <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ff5722"/>
+                  <stop offset="100%" stop-color="#ff9800"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Alpine Dawn Sky -->
+              <rect width="800" height="540" fill="url(#skyGrad)"/>
+              <circle cx="620" cy="145" r="56" fill="#ffe8b8" opacity="0.55"/>
+
+              <!-- Southern Alps / Kā Tiritiri o te Moana -->
+              <polygon points="0,295 140,130 285,295" fill="url(#mountainGrad)" opacity="0.88"/>
+              <polygon points="180,295 365,95 545,295" fill="url(#mountainGrad)"/>
+              <polygon points="440,295 635,120 800,295" fill="url(#mountainGrad)" opacity="0.92"/>
+
+              <!-- Braided River Valley & Shingle Flats -->
+              <rect x="0" y="285" width="800" height="255" fill="#7c878e"/>
+              <path d="M0,310 Q220,295 410,325 T800,305 L800,365 Q580,385 380,350 T0,375 Z" fill="url(#waterGrad)" opacity="0.85"/>
+              <path d="M0,410 Q260,390 490,425 T800,400 L800,460 Q540,480 280,445 T0,465 Z" fill="url(#waterGrad)" opacity="0.7"/>
+
+              <!-- River Shingle Stones -->
+              <ellipse cx="130" cy="485" rx="48" ry="18" fill="#5d676e"/>
+              <ellipse cx="210" cy="502" rx="62" ry="22" fill="#4e585e"/>
+              <ellipse cx="640" cy="490" rx="58" ry="20" fill="#5d676e"/>
+              <ellipse cx="715" cy="510" rx="45" ry="16" fill="#454e54"/>
+              <ellipse cx="420" cy="495" rx="145" ry="32" fill="#525c63"/>
+
+              <!-- Camouflaged Speckled Eggs in Shingle Nest -->
+              <g transform="translate(505, 452)">
+                <ellipse cx="0" cy="12" rx="18" ry="13" fill="#c7bca1" stroke="#8d8268" stroke-width="1.5"/>
+                <circle cx="-5" cy="9" r="2.2" fill="#4a3f35"/>
+                <circle cx="4" cy="13" r="2.8" fill="#4a3f35"/>
+                <circle cx="1" cy="6" r="1.8" fill="#5c4e42"/>
+                <ellipse cx="28" cy="14" rx="17" ry="12" fill="#cfc4aa" stroke="#8d8268" stroke-width="1.5"/>
+                <circle cx="24" cy="11" r="2.5" fill="#4a3f35"/>
+                <circle cx="33" cy="15" r="2" fill="#4a3f35"/>
+              </g>
+
+              <!-- Tarapirohe Legs & Webbed Feet (Vibrant Orange) -->
+              <g stroke="#ff6d00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M395,385 L390,468 L368,476 M390,468 L405,478"/>
+                <path d="M430,385 L432,472 L412,480 M432,472 L448,480"/>
+              </g>
+
+              <!-- Long Forked Tail Feathers -->
+              <polygon points="480,335 665,280 570,342 655,365 475,362" fill="#cfd8dc"/>
+              <polygon points="480,342 645,295 565,345" fill="#90a4ae"/>
+
+              <!-- Sleek Grey Body -->
+              <path d="M295,275 C285,335 335,392 425,392 C480,392 525,362 545,335 C490,310 385,275 295,275 Z" fill="url(#bodyGrad)"/>
+              <!-- Soft White Belly Highlight -->
+              <path d="M305,318 C315,365 365,388 435,385 C405,375 355,352 325,318 Z" fill="#eceff1" opacity="0.85"/>
+
+              <!-- Sweeping Wing -->
+              <path d="M345,282 C405,270 505,295 595,332 C515,352 415,345 345,282 Z" fill="url(#wingGrad)"/>
+              <path d="M375,295 C430,292 505,310 565,330" stroke="#cfd8dc" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+              <!-- Head & Neck -->
+              <circle cx="315" cy="242" r="46" fill="#cfd8dc"/>
+              <!-- Jet-Black Cap & Shaggy Nape Crest -->
+              <path d="M269,236 C272,202 298,188 332,192 C355,195 375,208 386,216 L372,222 L384,229 L366,233 C340,231 302,232 269,236 Z" fill="#182226"/>
+              <!-- Signature White Cheek Stripe (Albostriatus) -->
+              <path d="M273,243 C296,243 328,241 358,233" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Bright Alert Eye -->
+              <circle cx="304" cy="224" r="7" fill="#111111"/>
+              <circle cx="302" cy="222" r="2.4" fill="#ffffff"/>
+
+              <!-- Vibrant Orange-Red Beak -->
+              <polygon points="272,232 192,248 273,254" fill="url(#beakGrad)"/>
+              <line x1="202" y1="248" x2="272" y2="244" stroke="#bf360c" stroke-width="1.8"/>
+            </svg>
+            <div class="photo-caption-overlay">
+              <strong>Tarapirohe • Chlidonias albostriatus</strong>
+              <span>Endemic Black-fronted Tern gliding above Aotearoa’s braided river valleys</span>
+            </div>
+          </div>
+
+          <div class="bird-fact-box">
+            <h3>✨ Quick Tarapirohe Facts</h3>
+            <ul class="fact-list">
+              <li><span>🏔️</span> <strong>Endemic to Aotearoa:</strong> Breeds exclusively on South Island braided riverbeds before migrating to the coast in winter.</li>
+              <li><span>🥚</span> <strong>Masters of Camouflage:</strong> Lays speckled eggs directly on bare river shingle stones.</li>
+              <li><span>🦗</span> <strong>Seasonal Forager:</strong> Swoops for river insects, skinks, whitebait, and ocean krill.</li>
+              <li><span>🛡️</span> <strong>How You Can Help:</strong> Keep dogs on leads near riverbeds, avoid driving on shingle islands, and support predator-free trapping!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="future-selves-banner">
+          <h3>🌱 Connecting to Our Future Selves</h3>
+          <p>
+            The Tarapirohe is an indicator species—its health reflects the health of our rivers, water, and ecosystems. Protecting this taonga connects us directly to <strong>Our Future Selves</strong>: the choices we make today as kaitiaki (guardians) determine whether our future rivers still flow clean and wild, and whether future generations of New Zealanders will still hear the Tarapirohe’s call echoing over the shingle valleys. By learning its story and sharing these games, we are shaping the kind of ancestors and caretakers we will become.
+          </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <p style="color: var(--text-dark); font-weight: 600; font-size: 1.05rem;">
+            💛 Across Page 2 and Page 3, you will experience their legend and test your conservation skills in 12 original student-built games!
+          </p>
+        </div>
+
+        <div class="page-actions">
+          <button class="cta-btn" onclick="switchPage(2)">Next: Watch the Tarapirohe Story ➔</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 2: EMBEDDED VIDEO SHOWCASE
+       ========================================================= -->
+  <div id="page-2" class="page-view">
+    <main class="container">
+      <section class="opulent-panel video-theater">
+        <div class="section-header">
+          <div class="hero-badge" style="background: var(--gold-soft); color: var(--river-deep); border-color: var(--gold-rich);">
+            🎬 Page 2 • Te Pūrākau o Tarapirohe
+          </div>
+          <h2>Tarapirohe: Guardian of the Braided Waters</h2>
+          <p>
+            Watch how the little grey river bird answered Tāwhirimātea’s call to guide fish and eels through shifting shingle channels—earning its glowing orange beak and star-crowned feathers.
+          </p>
+        </div>
+
+        <div class="video-frame-wrapper">
+          <!-- Place your MP4 file in the same GitHub folder as index.html named "tarapirohe-video.mp4" -->
+          <video id="storyVideo" controls playsinline preload="metadata">
+            <source src="tarapirohe-video.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+
+          <!-- Helpful Presenter Fallback if video file hasn't been uploaded to GitHub repo yet -->
+          <div class="video-fallback-banner" id="videoFallback">
+            <h3>📽️ Ready to Play Your Video!</h3>
+            <p>
+              To embed this video automatically on GitHub Pages, upload your video file to your repository and name it <strong>tarapirohe-video.mp4</strong>.<br><br>
+              Presenting right now? Select your video file directly from your device below:
+            </p>
+            <label class="upload-label">
+              📂 Load Video File Now
+              <input type="file" accept="video/*" style="display:none;" onchange="loadLocalVideo(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="story-caption-bar">
+          <div>
+            <strong style="color: var(--river-deep); font-family: 'Fredoka', sans-serif; font-size: 1.1rem;">
+              🪶 Key Message from the Story
+            </strong>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              When Tarapirohe rises with its piercing call, it reminds everyone walking among the stones to move with care, humility, and respect for the river.
+            </p>
+          </div>
+          <label class="upload-label" style="font-size: 0.85rem; padding: 0.45rem 1rem;" title="Swap video file if needed during presentation">
+            🔄 Select Video File
+            <input type="file" accept="video/*" style="display:none;" onchange="loadLocalVideo(event)" />
+          </label>
+        </div>
+
+        <div class="page-actions">
+          <button class="cta-btn secondary" onclick="switchPage(1)">← Back to Intro</button>
+          <button class="cta-btn" onclick="switchPage(3)">Next: Play Our Student Games 🎮</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 3: STUDENT GAMES SHOWCASE
+       ========================================================= -->
+  <div id="page-3" class="page-view">
+    <main class="container">
+      <div class="section-header">
+        <div class="hero-badge" style="background: var(--gold-soft); color: var(--river-deep); border-color: var(--gold-rich);">
+          🎮 Page 3 • Interactive Learning Arcade
+        </div>
+        <h2>Play Our Student Games</h2>
+        <p>
+          Click any game card below to launch and play it live right here! Every game teaches a different part of the Tarapirohe’s habitat, diet, migration, and conservation.
+        </p>
+      </div>
+
+      <section class="games-grid" id="gamesGrid">
+        <!-- Cards injected dynamically by JavaScript -->
+      </section>
+
+      <div class="page-actions">
+        <button class="cta-btn secondary" onclick="switchPage(2)">← Back to Video</button>
+        <button class="cta-btn" onclick="switchPage(1)">↺ Return to Start</button>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Created with 💛 for our Tarapirohe Presentation • Hosted on GitHub Pages
+  </footer>
+
+  <!-- PRESENTATION MODAL FOR GAMES -->
+  <div class="modal-backdrop" id="gameModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-window">
+      <div class="modal-bar">
+        <div class="modal-title-group">
+          <h3 id="modalTitle">Game Title</h3>
+          <span id="modalCreators">Creators</span>
+        </div>
+        <div class="modal-controls">
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener" class="btn-external">Open in New Tab ↗</a>
+          <button class="btn-close" onclick="closeModal()">✕ Back to Games</button>
+        </div>
+      </div>
+      <iframe id="modalIframe" class="modal-iframe" src="" allow="autoplay; fullscreen"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MULTI-PAGE PRESENTATION NAVIGATION
+    // =========================================================
+    function switchPage(pageNumber) {
+      // Pause video when leaving Page 2
+      const video = document.getElementById("storyVideo");
+      if (pageNumber !== 2 && video && !video.paused) {
+        video.pause();
+      }
+
+      // Toggle active page views
+      document.querySelectorAll(".page-view").forEach((view) => {
+        view.classList.remove("active");
+      });
+      document.getElementById(`page-${pageNumber}`).classList.add("active");
+
+      // Toggle active navigation buttons
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      document.getElementById(`tab-${pageNumber}`).classList.add("active");
+
+      // Scroll smoothly to top of presentation
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // 2. VIDEO PLAYER & FALLBACK HANDLER (PAGE 2)
+    // =========================================================
+    const storyVideo = document.getElementById("storyVideo");
+    const videoFallback = document.getElementById("videoFallback");
+
+    storyVideo.addEventListener("error", () => {
+      videoFallback.style.display = "flex";
+    }, true);
+
+    const videoSource = storyVideo.querySelector("source");
+    if (videoSource) {
+      videoSource.addEventListener("error", () => {
+        videoFallback.style.display = "flex";
+      });
+    }
+
+    function loadLocalVideo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const objectURL = URL.createObjectURL(file);
+      storyVideo.src = objectURL;
+      videoFallback.style.display = "none";
+      storyVideo.play();
+    }
+
+    // =========================================================
+    // 3. AMENDED GAMES SHOWCASE DATA & RENDERING (PAGE 3)
+    // =========================================================
+    const games = [
+      {
+        title: "Tarapirohe’s Braided River",
+        creators: "Emily & Gauri",
+        description: "Protect Tarapirohe's speckled eggs on bare shingle islands from alpine snowmelt floods and predators across 3 levels.",
+        url: "https://michaela1335.github.io/Game-Tarapirohe-s-Braided-river-by-Gauri-and-Emily/",
+        embedUrl: "https://michaela1335.github.io/Game-Tarapirohe-s-Braided-river-by-Gauri-and-Emily/",
+        type: "github"
+      },
+      {
+        title: "Tarapirohe’s 2D Adventure",
+        creators: "Aarrav & Jacob",
+        description: "Run, double-jump, and glide across 15 levels to collect fish for the nest while dodging stoats, cats, and rats.",
+        url: "https://michaela1335.github.io/tarapirohe-s-2d-adventure-by-aarrav-and-jacob/",
+        embedUrl: "https://michaela1335.github.io/tarapirohe-s-2d-adventure-by-aarrav-and-jacob/",
+        type: "github"
+      },
+      {
+        title: "Flappy Tarapirohe",
+        creators: "Dylan, Krishna & Riley",
+        description: "Test your flight reflexes and guide your Tarapirohe safely through obstacles high above the river valley.",
+        url: "https://michaela1335.github.io/flappy-tarahirope-by-dylan-krishna-and-riley/",
+        embedUrl: "https://michaela1335.github.io/flappy-tarahirope-by-dylan-krishna-and-riley/",
+        type: "github"
+      },
+      {
+        title: "Save the Tarapirohe",
+        creators: "Cooper, AJ & Ethan",
+        description: "Take on the conservation mission to protect nests and keep the Tarapirohe safe from riverbed threats.",
+        url: "https://michaela1335.github.io/save-the-tarapirohe-by-cooper-aj-and-ethan/",
+        embedUrl: "https://michaela1335.github.io/save-the-tarapirohe-by-cooper-aj-and-ethan/",
+        type: "github"
+      },
+      {
+        title: "Crossing the Braided River",
+        creators: "Alyssa, Grace & Quynh",
+        description: "Navigate 5 chapters of shifting braided channels to rescue exposed eggs and carry them safely to sanctuary.",
+        url: "https://michaela1335.github.io/crossing-the-braided-river-by-alyssa-grace-and-quynh/",
+        embedUrl: "https://michaela1335.github.io/crossing-the-braided-river-by-alyssa-grace-and-quynh/",
+        type: "github"
+      },
+      {
+        title: "Tarapirohe Migration",
+        creators: "Madoc & Alex",
+        description: "Fly from alpine braided rivers to the winter coast and back—refueling in freshwater pools and dodging gulls.",
+        url: "https://michaela1335.github.io/tarapirohe-migration-by-madoc-and-alex/",
+        embedUrl: "https://michaela1335.github.io/tarapirohe-migration-by-madoc-and-alex/",
+        type: "github"
+      },
+      {
+        title: "Floods, Dams & Climate Change",
+        creators: "Dembran & Jayden",
+        description: "Explore how changing water levels, hydro dams, and extreme weather impact braided river habitats.",
+        url: "https://michaela1335.github.io/Tarapirohe-s-Floods-Dams-and-Climate-Change-by-dembran-and-jayden/",
+        embedUrl: "https://michaela1335.github.io/Tarapirohe-s-Floods-Dams-and-Climate-Change-by-dembran-and-jayden/",
+        type: "github"
+      },
+      {
+        title: "Tarapirohe Diner",
+        creators: "Zoe, Daniah & Auni",
+        description: "Run a cozy river-and-coast cafe! Serve seasonal treats, earn coins, and shoo away sneaky stoats.",
+        url: "https://michaela1335.github.io/Tarapirohe-diner-by-zoe-daniah-and-auni/",
+        embedUrl: "https://michaela1335.github.io/Tarapirohe-diner-by-zoe-daniah-and-auni/",
+        type: "github"
+      },
+      {
+        title: "River to Sea Journey",
+        creators: "Katherine, Charlie & Kayden",
+        description: "Feed hungry Tarapirohe chicks healthy native prey from the braided river and ocean while avoiding plastic rubbish.",
+        url: "https://michaela1335.github.io/Tarapirohe-the-river-to-sea-food-web-by-katherine-charlie-and-kayden/",
+        embedUrl: "https://michaela1335.github.io/Tarapirohe-the-river-to-sea-food-web-by-katherine-charlie-and-kayden/",
+        type: "github"
+      },
+      {
+        title: "Imposter Tarapirohe",
+        creators: "Harivamsha & Emily B",
+        description: "Can you tell the real Tarapirohe apart from look-alike manu? Put your bird identification skills to the test!",
+        url: "https://michaela1335.github.io/tarapirohe-versus-the-like-a-like-manu-by-harivamsha-and-emily-b/",
+        embedUrl: "https://michaela1335.github.io/tarapirohe-versus-the-like-a-like-manu-by-harivamsha-and-emily-b/",
+        type: "github"
+      },
+      {
+        title: "The Tarapirohe’s Journey (Ultra)",
+        creators: "Ryan & Bradley",
+        description: "Embark on an interactive Scratch adventure guiding the Tarapirohe through challenges across Aotearoa.",
+        url: "https://scratch.mit.edu/projects/1446222138/",
+        embedUrl: "https://scratch.mit.edu/projects/1446222138/embed",
+        type: "scratch"
+      },
+      {
+        title: "Tarapirohe’s Flight Academy",
+        creators: "Jonty & Joseph",
+        description: "Lead a parent Tarapirohe and teach 3 baby chicks to fly down the braided river while unlocking conservation facts.",
+        url: "https://michaela1335.github.io/Tarapirohe-flight-academy-by-jonty-and-joseph/",
+        embedUrl: "https://michaela1335.github.io/Tarapirohe-flight-academy-by-jonty-and-joseph/",
+        type: "github"
+      }
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+
+    games.forEach((game) => {
+      const card = document.createElement("article");
+      card.className = "game-card";
+      card.onclick = () => openModal(game);
+
+      // Use Scratch's official project thumbnail API for Scratch, and mShots for GitHub Pages
+      const thumbUrl = game.type === "scratch"
+        ? "https://uploads.scratch.mit.edu/get_image/project/1446222138_480x360.png"
+        : `https://s0.wp.com/mshots/v1/${encodeURIComponent(game.url)}?w=800`;
+
+      card.innerHTML = `
+        <div class="thumb-box">
+          <img src="${thumbUrl}" alt="${game.title} preview" loading="lazy" />
+          <div class="play-overlay">
+            <div class="play-pill">▶ Play Live Game</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="creators-tag">By ${game.creators}</span>
+          <h3>${game.title}</h3>
+          <p>${game.description}</p>
+          <div class="card-footer">
+            <span>${game.type === "scratch" ? "Scratch Interactive Game" : "Interactive Web Game"}</span>
+            <span class="action-text">Launch ↗</span>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    // =========================================================
+    // 4. GAME PRESENTATION MODAL CONTROLS
+    // =========================================================
+    const modal = document.getElementById("gameModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCreators = document.getElementById("modalCreators");
+    const modalExternalLink = document.getElementById("modalExternalLink");
+    const modalIframe = document.getElementById("modalIframe");
+
+    function openModal(game) {
+      modalTitle.textContent = game.title;
+      modalCreators.textContent = `Created by ${game.creators}`;
+      modalExternalLink.href = game.url;
+      modalIframe.src = game.embedUrl;
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      modalIframe.src = "";
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
